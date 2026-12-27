@@ -62,6 +62,33 @@ strings and enums by name; other objects are dropped with a debug log.
 `UxTrackerConfig` accepts the same options as the native SDKs: `flushIntervalSeconds`, `flushAt`,
 `maxQueueSize`, `sessionTimeoutSeconds`, `trackAppLifecycle`, `optOutByDefault` and `debug`.
 
+### Automatic screens
+
+Add the observer to the app, and every screen is recorded as `UxTracker.screen` does, also when the person comes
+back to it. Remove your own `UxTracker.screen` calls for those screens, or they would count twice.
+
+```dart
+MaterialApp(navigatorObservers: [UxTrackerNavigatorObserver()], …)
+GoRouter(observers: [UxTrackerNavigatorObserver()], …)   // and in each ShellRoute or StatefulShellBranch
+```
+
+- **Names** come from each route: `MaterialPageRoute(settings: const RouteSettings(name: 'Order'), …)`, or `name` in
+  a `GoRoute`, which otherwise uses its path (`:id`). Screens without a name are not recorded, and the `home` of
+  `MaterialApp` is called `/`.
+- **Addresses** lose what follows `?` or `#`, because it often has personal data. An id in the path stays, and would
+  make a different screen of each order: change it with `screenName`, which can also return null to skip a screen.
+- **Not recorded:** dialogs, menus, bottom sheets, going back to a tab that was already open, and a screen that stays
+  open and only changes its content. Call `UxTracker.screen` for the ones that matter.
+
+```dart
+UxTrackerNavigatorObserver(
+  screenName: (route) {
+    final name = UxTrackerNavigatorObserver.routeName(route);
+    return name != null && name.startsWith('/orders/') ? 'Order' : name;
+  },
+)
+```
+
 ## Local development against unpublished native SDKs
 
 - **Android:** publish the native SDK to Maven local

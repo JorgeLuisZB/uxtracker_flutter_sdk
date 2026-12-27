@@ -26,7 +26,6 @@ class _ExampleAppState extends State<ExampleApp> {
   @override
   void initState() {
     super.initState();
-    UxTracker.screen('Example home');
     _refresh();
   }
 
@@ -38,6 +37,7 @@ class _ExampleAppState extends State<ExampleApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorObservers: [UxTrackerNavigatorObserver()],
       home: Scaffold(
         appBar: AppBar(title: const Text('UxTracker example')),
         body: ListView(
@@ -49,6 +49,16 @@ class _ExampleAppState extends State<ExampleApp> {
               key: const Key('track'),
               onPressed: () => UxTracker.track('Button tapped', properties: {'button': 'track', 'at': DateTime.now()}),
               child: const Text('Track event'),
+            ),
+            Builder(
+              builder: (context) => FilledButton(
+                key: const Key('screen'),
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  settings: const RouteSettings(name: 'Example details'),
+                  builder: (_) => Scaffold(appBar: AppBar(title: const Text('Details'))),
+                )),
+                child: const Text('Open a screen'),
+              ),
             ),
             FilledButton(
               key: const Key('identify'),

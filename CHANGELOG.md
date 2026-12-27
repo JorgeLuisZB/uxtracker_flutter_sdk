@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Automatic screens: add `UxTrackerNavigatorObserver` to the app's `navigatorObservers`.
 - iOS: support for Swift Package Manager, which Flutter uses by default since 3.44. Remove the `pod 'UxTrackerSDK'`
   line from `ios/Podfile`, unless the app still uses CocoaPods for its plugins.
 
