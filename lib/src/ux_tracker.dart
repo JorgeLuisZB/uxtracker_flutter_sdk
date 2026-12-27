@@ -15,7 +15,7 @@ class UxTracker {
   UxTracker._();
 
   /// This plugin's version, reported as `context.library` with the native SDK as `library.core`.
-  static const String version = '1.0.0-beta.1';
+  static const String version = '1.0.0-beta.2';
 
   static UxTrackerPlatform get _platform => UxTrackerPlatform.instance;
 

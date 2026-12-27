@@ -14,6 +14,7 @@ void main() {
         find('pubspec.yaml', r'^version: (\S+)'),
         find('android/build.gradle', r'^version = "(.+)"'),
         find('ios/uxtracker_flutter_sdk.podspec', r"s\.version\s+= '(.+)'"),
+        find('README.md', r'ref: (\S+)'),
       },
       {UxTracker.version},
     );
@@ -21,8 +22,11 @@ void main() {
 
   test('CocoaPods and Swift Package Manager bring the same native SDK', () {
     expect(
-      find('ios/uxtracker_flutter_sdk/Package.swift', r'uxtracker-ios-sdk\.git", exact: "(.+)"'),
-      find('ios/uxtracker_flutter_sdk.podspec', r"s\.dependency 'UxTrackerSDK', '(.+)'"),
+      {
+        find('ios/uxtracker_flutter_sdk/Package.swift', r'uxtracker-ios-sdk\.git", exact: "(.+)"'),
+        find('README.md', r":tag => '(.+)'"),
+      },
+      {find('ios/uxtracker_flutter_sdk.podspec', r"s\.dependency 'UxTrackerSDK', '(.+)'")},
     );
   });
 }

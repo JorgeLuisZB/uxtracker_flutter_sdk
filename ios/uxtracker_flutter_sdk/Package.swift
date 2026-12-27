@@ -12,7 +12,7 @@ let package = Package(
     dependencies: [
         // Flutter creates this package next to the plugin when it builds the app.
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/JorgeLuisZB/uxtracker-ios-sdk.git", exact: "1.0.0-beta.1"),
+        .package(url: "https://github.com/JorgeLuisZB/uxtracker-ios-sdk.git", exact: "1.0.0-beta.2"),
     ],
     targets: [
         .target(

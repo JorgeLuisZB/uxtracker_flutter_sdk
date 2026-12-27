@@ -1,5 +1,5 @@
 group = "com.wzagroup.uxtracker.flutter"
-version = "1.0.0-beta.1"
+version = "1.0.0-beta.2"
 
 buildscript {
     ext.kotlin_version = "2.1.0"
@@ -54,5 +54,5 @@ android {
 }
 
 dependencies {
-    implementation("com.github.JorgeLuisZB:uxtracker-android-sdk:1.0.0-beta.1")
+    implementation("com.github.JorgeLuisZB:uxtracker-android-sdk:1.0.0-beta.2")
 }

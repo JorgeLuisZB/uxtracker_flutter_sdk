@@ -14,7 +14,7 @@ dependencies:
   uxtracker_flutter_sdk:
     git:
       url: https://github.com/JorgeLuisZB/uxtracker_flutter_sdk.git
-      ref: 1.0.0-beta.1
+      ref: 1.0.0-beta.2
 ```
 
 The Android SDK comes from JitPack (the plugin adds the repository).
@@ -26,7 +26,7 @@ Apps that still use CocoaPods for their plugins, because of an earlier Flutter o
 Manager off, need this line in `ios/Podfile`, inside `target 'Runner'`:
 
 ```ruby
-pod 'UxTrackerSDK', :git => 'https://github.com/JorgeLuisZB/uxtracker-ios-sdk.git', :tag => '1.0.0-beta.1'
+pod 'UxTrackerSDK', :git => 'https://github.com/JorgeLuisZB/uxtracker-ios-sdk.git', :tag => '1.0.0-beta.2'
 ```
 
 ## Use
