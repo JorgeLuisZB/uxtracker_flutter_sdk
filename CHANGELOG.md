@@ -1,3 +1,8 @@
+## Unreleased
+
+- iOS: support for Swift Package Manager, which Flutter uses by default since 3.44. Remove the `pod 'UxTrackerSDK'`
+  line from `ios/Podfile`, unless the app still uses CocoaPods for its plugins.
+
 ## 1.0.0-beta.1
 
 - Rewritten as a thin wrapper over the native UxTracker Android and iOS SDKs 1.0.0-beta.1 (ingestion protocol v1).

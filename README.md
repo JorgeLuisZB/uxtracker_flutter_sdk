@@ -17,8 +17,13 @@ dependencies:
       ref: 1.0.0-beta.1
 ```
 
-The Android SDK comes from JitPack (the plugin adds the repository). On iOS the plugin depends on the
-`UxTrackerSDK` pod; until it is published, point to it in `ios/Podfile`, inside `target 'Runner'`:
+The Android SDK comes from JitPack (the plugin adds the repository).
+
+On iOS, Flutter 3.44 and later add the native SDK with Swift Package Manager, and there is nothing else to do. If
+your `ios/Podfile` has a `pod 'UxTrackerSDK'` line, remove it, or the app would include the SDK twice.
+
+Apps that still use CocoaPods for their plugins, because of an earlier Flutter or because they turned Swift Package
+Manager off, need this line in `ios/Podfile`, inside `target 'Runner'`:
 
 ```ruby
 pod 'UxTrackerSDK', :git => 'https://github.com/JorgeLuisZB/uxtracker-ios-sdk.git', :tag => '1.0.0-beta.1'
@@ -62,7 +67,10 @@ strings and enums by name; other objects are dropped with a debug log.
 - **Android:** publish the native SDK to Maven local
   (`./gradlew :uxtracker:publishReleasePublicationToMavenLocal` in `uxtracker-android-sdk`) and add
   `uxtracker.localSdk=true` to the app's `android/gradle.properties`.
-- **iOS:** `pod 'UxTrackerSDK', :path => '/path/to/uxtracker-sdk-ios'` in `ios/Podfile`.
+- **iOS:** open `ios/Runner.xcworkspace` in Xcode and add the `uxtracker-ios-sdk` folder as a local package (File → Add
+  Package Dependencies → Add Local). Xcode uses it instead of the published version while the folder keeps that name.
+  With CocoaPods, use
+  `pod 'UxTrackerSDK', :path => '/path/to/uxtracker-ios-sdk'` in `ios/Podfile`.
 - **Plain `http://` backends** need `debug: true`, plus `android:usesCleartextTraffic="true"` in a debug
   manifest and `NSAllowsLocalNetworking` in `Info.plist`. The example app has all three.
 
