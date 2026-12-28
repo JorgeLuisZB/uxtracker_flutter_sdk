@@ -14,4 +14,4 @@ flutter test integration_test -d <device> \
   --dart-define=UXTRACKER_SERVER_URL=http://localhost:9001
 ```
 
-On Android it takes the native SDK from Maven local: see "Local development" in the guide of the plugin.
+It uses the published native SDKs. To use local ones, see "Local development" in the guide of the plugin.
