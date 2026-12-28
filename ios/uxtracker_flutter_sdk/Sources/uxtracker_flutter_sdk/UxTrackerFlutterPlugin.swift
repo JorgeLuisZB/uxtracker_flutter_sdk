@@ -2,7 +2,7 @@ import Flutter
 import UIKit
 import UxTrackerSDK
 
-/// Bridges Dart calls to the native UxTracker iOS SDK. It keeps no queue or state of its own (§10.6), and every
+/// Bridges Dart calls to the native UxTracker iOS SDK. It keeps no queue or state of its own, and every
 /// call replies exactly once, including on error.
 public final class UxTrackerFlutterPlugin: NSObject, FlutterPlugin {
 

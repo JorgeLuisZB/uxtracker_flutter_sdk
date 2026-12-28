@@ -7,7 +7,7 @@ class MethodChannelUxTracker extends UxTrackerPlatform {
   @visibleForTesting
   final MethodChannel channel = const MethodChannel('com.wzagroup.uxtracker/flutter');
 
-  /// Analytics must never break the app (§10.5): platform errors are logged in debug builds and swallowed.
+  /// Analytics must never break the app: platform errors are logged in debug builds and swallowed.
   @override
   Future<T?> invoke<T>(String method, [Map<String, Object?>? arguments]) async {
     try {
