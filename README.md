@@ -3,7 +3,7 @@
 UxTracker product analytics for Flutter. A thin wrapper over the native
 [Android](https://github.com/JorgeLuisZB/uxtracker-android-sdk) and [iOS](https://github.com/JorgeLuisZB/uxtracker-ios-sdk)
 SDKs: queueing, persistence, retries, sessions, identity and lifecycle events all run natively, so Flutter
-apps behave exactly like native ones (ingestion protocol §10.6).
+apps behave exactly like native ones.
 
 - **Android** 21+ · **iOS** 13+
 
@@ -37,30 +37,44 @@ import 'package:uxtracker_flutter_sdk/uxtracker_flutter_sdk.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await UxTracker.initialize(const UxTrackerConfig(
-    writeKey: 'uxt_pk_live_mx_…',                // project write key
-    serverUrl: 'https://ingest.mx.example.com',   // your project's region
+    writeKey: 'uxt_pk_live_mx_…',                   // project write key
+    serverUrl: 'https://uxtracker.example.com/mx',  // your project's region
   ));
   runApp(const App());
 }
 
-UxTracker.track('Menu day selected', properties: {'day': 'monday', 'menu_id': 1234});
-UxTracker.screen('Dashboard');
+UxTracker.track('Order completed', properties: {'order_number': 1234, 'total': 598.5});
+UxTracker.screen('Cart');
 
 UxTracker.identify('user_98231', traits: {'plan': 'premium'});   // on login; never an email or phone
-UxTracker.group('clinic', 'clinic_417', traits: {'name': 'Clínica Centro'});
-UxTracker.register({'app_theme': 'dark'});                      // added to every later event
+UxTracker.group('company', 'company_417', traits: {'name': 'Acme'});
+UxTracker.unsetGroup('company');
+UxTracker.register({'app_theme': 'dark'});                       // added to every later event
+UxTracker.unregister('app_theme');
 
-UxTracker.reset();                                              // on logout
-UxTracker.optOut(); UxTracker.optIn();                          // user consent
-await UxTracker.flush();                                        // send now (normally automatic)
-await UxTracker.distinctId();                                   // current user id or anonymous id
+UxTracker.reset();                                               // on logout
+await UxTracker.flush();                                         // send now (normally automatic)
+await UxTracker.distinctId();                                    // user or anonymous id
 ```
 
 Calls don't need to be awaited and never throw. `DateTime` values are sent as ISO 8601 UTC strings, `Uri` as
-strings and enums by name; other objects are dropped with a debug log.
+strings and enums by name; other objects are dropped with a debug log. Names of events have up to 200 characters, and
+empty ones and those starting with `$` are ignored.
 
 `UxTrackerConfig` accepts the same options as the native SDKs: `flushIntervalSeconds`, `flushAt`,
 `maxQueueSize`, `sessionTimeoutSeconds`, `trackAppLifecycle`, `optOutByDefault` and `debug`.
+
+### Consent
+
+```dart
+UxTracker.optOut();             // stops recording and deletes what wasn't sent
+UxTracker.optIn();              // records again
+await UxTracker.isOptedOut();
+```
+
+Both are remembered. If your app has to ask first, turn on `optOutByDefault`: nothing is stored or sent until `optIn()`,
+and the installation counts from that moment. What was called before is lost, so call `identify`, `group` and `register`
+after it.
 
 ### Automatic screens
 
@@ -89,6 +103,12 @@ UxTrackerNavigatorObserver(
 )
 ```
 
+## The forms of the stores
+
+What the SDK collects, and what to declare, is in the guides of the native SDKs: for
+[Google Play](https://github.com/JorgeLuisZB/uxtracker-android-sdk#what-it-collects) and for the
+[App Store](https://github.com/JorgeLuisZB/uxtracker-ios-sdk#what-it-collects).
+
 ## Local development against unpublished native SDKs
 
 - **Android:** publish the native SDK to Maven local
@@ -109,5 +129,5 @@ flutter test                                   # Dart API and channel tests
 cd example                                     # native SDKs end to end, against a running backend
 flutter test integration_test -d <device> \
   --dart-define=UXTRACKER_WRITE_KEY=uxt_pk_test_mx_… \
-  --dart-define=UXTRACKER_SERVER_URL=http://localhost:7002   # Android emulator: http://10.0.2.2:7002
+  --dart-define=UXTRACKER_SERVER_URL=http://localhost:9001   # Android emulator: http://10.0.2.2:9001
 ```

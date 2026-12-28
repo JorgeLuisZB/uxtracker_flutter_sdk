@@ -5,7 +5,7 @@ Pod::Spec.new do |s|
   s.description      = 'Flutter wrapper over the native UxTracker iOS SDK.'
   s.homepage         = 'https://github.com/JorgeLuisZB/uxtracker_flutter_sdk'
   s.license          = { :type => 'Commercial', :file => '../LICENSE' }
-  s.author           = { 'WZA Group' => 'jorgezb.contact@gmail.com' }
+  s.author           = { 'WZA Group' => 'legal@wzagroup.com' }
   s.source           = { :path => '.' }
   s.source_files     = 'uxtracker_flutter_sdk/Sources/uxtracker_flutter_sdk/**/*.swift'
   s.dependency 'Flutter'

@@ -1,9 +1,9 @@
-/// SDK configuration (ingestion protocol §10.1).
+/// SDK configuration.
 ///
 /// ```dart
 /// const config = UxTrackerConfig(
 ///   writeKey: 'uxt_pk_live_mx_…',
-///   serverUrl: 'https://ingest.mx.example.com',
+///   serverUrl: 'https://uxtracker.example.com/mx',
 /// );
 /// ```
 class UxTrackerConfig {
@@ -22,7 +22,7 @@ class UxTrackerConfig {
   /// Project write key (`uxt_pk_…`). Public by design: it can only send data.
   final String writeKey;
 
-  /// Ingestion host of the project's region. `https://` is required unless [debug] is on.
+  /// Address of the project's region. `https://` is required unless [debug] is on.
   final String serverUrl;
 
   /// Seconds between automatic flushes. Minimum 5.
@@ -40,7 +40,7 @@ class UxTrackerConfig {
   /// Sends `$app_installed`, `$app_updated`, `$app_opened` and `$app_backgrounded` automatically.
   final bool trackAppLifecycle;
 
-  /// Starts opted out until [UxTracker.optIn] is called, for apps that ask for consent first.
+  /// Stores and sends nothing until [UxTracker.optIn] is called, for apps that ask for consent first.
   final bool optOutByDefault;
 
   /// Verbose native logs, and allows `http://` servers for local development.
