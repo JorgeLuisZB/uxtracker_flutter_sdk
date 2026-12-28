@@ -11,6 +11,8 @@
 **/DerivedData/
 Icon?
 **/Pods/
+# It changes depending on whether Flutter uses Swift Package Manager or CocoaPods.
+Podfile.lock
 **/.symlinks/
 profile
 xcuserdata
