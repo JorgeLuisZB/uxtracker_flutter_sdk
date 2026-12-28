@@ -18,18 +18,18 @@ void main() {
     expect(anonymousId, isNotNull);
 
     await UxTracker.register({'app_theme': 'dark'});
-    await UxTracker.track('Menu day selected', properties: {
-      'day': 'monday',
-      'menu_id': 1234,
-      'price': 99.5,
+    await UxTracker.track('Order completed', properties: {
+      'shipping': 'express',
+      'order_number': 1234,
+      'total': 598.5,
       'vip': true,
-      'tags': ['vegan'],
+      'tags': ['gift'],
       'when': DateTime.utc(2026, 9, 16),
     });
     await UxTracker.screen('Dashboard');
     await UxTracker.identify('flutter_e2e_user', traits: {'plan': 'premium'});
-    await UxTracker.group('clinic', 'clinic_417', traits: {'name': 'Clínica Centro'});
-    await UxTracker.track('Plan day selected', properties: {'day': 3});
+    await UxTracker.group('company', 'company_417', traits: {'name': 'Compañía Centro'});
+    await UxTracker.track('Invoice downloaded', properties: {'pages': 3});
 
     expect(await UxTracker.distinctId(), 'flutter_e2e_user');
     expect(await UxTracker.isOptedOut(), isFalse);

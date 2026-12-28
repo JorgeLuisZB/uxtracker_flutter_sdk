@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 /// Converts Dart values to what the platform channel can carry: strings, numbers, booleans, null, lists and
 /// string-keyed maps. `DateTime` and `Uri` become strings, enums their name. Anything else is dropped with a
-/// debug log. The native SDKs apply the protocol's remaining rules (§4.3).
+/// debug log. The native SDKs apply the remaining rules.
 Map<String, Object?>? encodeProperties(Map<String, Object?>? values) {
   if (values == null) return null;
   final result = <String, Object?>{};

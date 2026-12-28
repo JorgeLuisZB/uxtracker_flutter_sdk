@@ -12,7 +12,7 @@ import io.flutter.plugin.common.MethodChannel.MethodCallHandler
 import io.flutter.plugin.common.MethodChannel.Result
 
 /**
- * Bridges Dart calls to the native UxTracker Android SDK. It keeps no queue or state of its own (§10.6), and
+ * Bridges Dart calls to the native UxTracker Android SDK. It keeps no queue or state of its own, and
  * every call replies exactly once, including on error.
  */
 class UxTrackerFlutterPlugin : FlutterPlugin, MethodCallHandler {

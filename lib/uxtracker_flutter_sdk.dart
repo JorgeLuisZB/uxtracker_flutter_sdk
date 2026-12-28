@@ -1,7 +1,7 @@
 /// UxTracker product analytics for Flutter.
 ///
 /// A thin wrapper over the native UxTracker Android and iOS SDKs: queueing, persistence, retries, sessions and
-/// identity all happen natively (ingestion protocol §10.6).
+/// identity all happen natively.
 library;
 
 export 'src/config.dart' show UxTrackerConfig;

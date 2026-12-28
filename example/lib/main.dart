@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:uxtracker_flutter_sdk/uxtracker_flutter_sdk.dart';
 
 /// Run against a backend with, for example:
-///   flutter run --dart-define=UXTRACKER_WRITE_KEY=uxt_pk_test_mx_… --dart-define=UXTRACKER_SERVER_URL=http://localhost:7002
-/// (Android emulator: http://10.0.2.2:7002)
+///   flutter run --dart-define=UXTRACKER_WRITE_KEY=uxt_pk_test_mx_… --dart-define=UXTRACKER_SERVER_URL=http://localhost:9001
+/// (Android emulator: http://10.0.2.2:9001)
 const writeKey = String.fromEnvironment('UXTRACKER_WRITE_KEY', defaultValue: 'uxt_pk_test_mx_replace_me');
-const serverUrl = String.fromEnvironment('UXTRACKER_SERVER_URL', defaultValue: 'http://localhost:7002');
+const serverUrl = String.fromEnvironment('UXTRACKER_SERVER_URL', defaultValue: 'http://localhost:9001');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
