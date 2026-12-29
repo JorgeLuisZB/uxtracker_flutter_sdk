@@ -1,3 +1,12 @@
+## 1.0.0-beta.3
+
+- Breaking: UxTracker is now called Cluphy. The package is `cluphy_flutter_sdk`, and the classes `Cluphy`, `CluphyConfig`
+  and `CluphyNavigatorObserver`. The names of the methods stay.
+- Native Android and iOS SDKs 1.0.0-beta.3. With CocoaPods, the line of `ios/Podfile` is now `pod 'CluphySDK'`.
+- Create a new write key in the console: keys now start with `clu_pk_`.
+- What an earlier version left on the phone is not read, so each installation counts as new once.
+- Events are sent as soon as the app opens. Before, they could wait up to `flushIntervalSeconds`.
+
 ## 1.0.0-beta.2
 
 - Native Android and iOS SDKs 1.0.0-beta.2: events stay on the phone until UxTracker confirms them. Before, they were deleted

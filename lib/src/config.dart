@@ -1,13 +1,13 @@
 /// SDK configuration.
 ///
 /// ```dart
-/// const config = UxTrackerConfig(
-///   writeKey: 'uxt_pk_live_mx_…',
-///   serverUrl: 'https://uxtracker.example.com/mx',
+/// const config = CluphyConfig(
+///   writeKey: 'clu_pk_live_mx_…',
+///   serverUrl: 'https://cluphy.example.com/mx',
 /// );
 /// ```
-class UxTrackerConfig {
-  const UxTrackerConfig({
+class CluphyConfig {
+  const CluphyConfig({
     required this.writeKey,
     required this.serverUrl,
     this.flushIntervalSeconds = 30,
@@ -19,7 +19,7 @@ class UxTrackerConfig {
     this.debug = false,
   });
 
-  /// Project write key (`uxt_pk_…`). Public by design: it can only send data.
+  /// Project write key (`clu_pk_…`). Public by design: it can only send data.
   final String writeKey;
 
   /// Address of the project's region. `https://` is required unless [debug] is on.
@@ -40,7 +40,7 @@ class UxTrackerConfig {
   /// Sends `$app_installed`, `$app_updated`, `$app_opened` and `$app_backgrounded` automatically.
   final bool trackAppLifecycle;
 
-  /// Stores and sends nothing until [UxTracker.optIn] is called, for apps that ask for consent first.
+  /// Stores and sends nothing until [Cluphy.optIn] is called, for apps that ask for consent first.
   final bool optOutByDefault;
 
   /// Verbose native logs, and allows `http://` servers for local development.

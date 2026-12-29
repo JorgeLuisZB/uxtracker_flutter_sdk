@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:uxtracker_flutter_sdk/src/method_channel.dart';
-import 'package:uxtracker_flutter_sdk/src/platform_interface.dart';
-import 'package:uxtracker_flutter_sdk/uxtracker_flutter_sdk.dart';
+import 'package:cluphy_flutter_sdk/src/method_channel.dart';
+import 'package:cluphy_flutter_sdk/src/platform_interface.dart';
+import 'package:cluphy_flutter_sdk/cluphy_flutter_sdk.dart';
 
-class _RecordingPlatform extends UxTrackerPlatform with MockPlatformInterfaceMixin {
+class _RecordingPlatform extends CluphyPlatform with MockPlatformInterfaceMixin {
   final calls = <MethodCall>[];
   Object? reply;
 
@@ -21,38 +21,38 @@ enum Plan { premium }
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('UxTracker', () {
+  group('Cluphy', () {
     late _RecordingPlatform platform;
 
     setUp(() {
       platform = _RecordingPlatform();
-      UxTrackerPlatform.instance = platform;
+      CluphyPlatform.instance = platform;
     });
 
     test('initialize sends the config and identifies the wrapper', () async {
-      await UxTracker.initialize(const UxTrackerConfig(writeKey: 'uxt_pk_test_mx_k', serverUrl: 'https://i.test', flushAt: 5, debug: true));
+      await Cluphy.initialize(const CluphyConfig(writeKey: 'clu_pk_test_mx_k', serverUrl: 'https://i.test', flushAt: 5, debug: true));
 
       final call = platform.calls.single;
       expect(call.method, 'initialize');
-      expect(call.arguments, containsPair('writeKey', 'uxt_pk_test_mx_k'));
+      expect(call.arguments, containsPair('writeKey', 'clu_pk_test_mx_k'));
       expect(call.arguments, containsPair('flushAt', 5));
       expect(call.arguments, containsPair('debug', true));
-      expect(call.arguments, containsPair('wrapperName', 'uxtracker-flutter'));
-      expect(call.arguments, containsPair('wrapperVersion', UxTracker.version));
+      expect(call.arguments, containsPair('wrapperName', 'cluphy-flutter'));
+      expect(call.arguments, containsPair('wrapperVersion', Cluphy.version));
     });
 
     test('every API method maps to its native call', () async {
-      await UxTracker.track('Order completed', properties: {'total': 598.5});
-      await UxTracker.screen('Dashboard');
-      await UxTracker.identify('user_1', traits: {'plan': 'premium'});
-      await UxTracker.group('company', 'company_417', traits: {'name': 'Acme'});
-      await UxTracker.unsetGroup('company');
-      await UxTracker.register({'theme': 'dark'});
-      await UxTracker.unregister('theme');
-      await UxTracker.reset();
-      await UxTracker.flush();
-      await UxTracker.optOut();
-      await UxTracker.optIn();
+      await Cluphy.track('Order completed', properties: {'total': 598.5});
+      await Cluphy.screen('Dashboard');
+      await Cluphy.identify('user_1', traits: {'plan': 'premium'});
+      await Cluphy.group('company', 'company_417', traits: {'name': 'Acme'});
+      await Cluphy.unsetGroup('company');
+      await Cluphy.register({'theme': 'dark'});
+      await Cluphy.unregister('theme');
+      await Cluphy.reset();
+      await Cluphy.flush();
+      await Cluphy.optOut();
+      await Cluphy.optIn();
 
       expect(platform.calls.map((c) => c.method), [
         'track', 'screen', 'identify', 'group', 'unsetGroup', 'register', 'unregister', 'reset', 'flush', 'optOut', 'optIn',
@@ -63,7 +63,7 @@ void main() {
     });
 
     test('values the channel can\'t carry are converted or dropped', () async {
-      await UxTracker.track('Converted', properties: {
+      await Cluphy.track('Converted', properties: {
         'when': DateTime.utc(2026, 9, 16, 18, 3, 58),
         'link': Uri.parse('https://x.test/a'),
         'plan': Plan.premium,
@@ -86,14 +86,14 @@ void main() {
     });
 
     test('queries return native values with safe defaults', () async {
-      expect(await UxTracker.isOptedOut(), isFalse);
+      expect(await Cluphy.isOptedOut(), isFalse);
       platform.reply = 'user_1';
-      expect(await UxTracker.distinctId(), 'user_1');
+      expect(await Cluphy.distinctId(), 'user_1');
     });
   });
 
-  group('MethodChannelUxTracker', () {
-    final channelPlatform = MethodChannelUxTracker();
+  group('MethodChannelCluphy', () {
+    final channelPlatform = MethodChannelCluphy();
 
     tearDown(() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channelPlatform.channel, null);
@@ -103,12 +103,12 @@ void main() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channelPlatform.channel, (call) async {
         throw PlatformException(code: 'boom');
       });
-      UxTrackerPlatform.instance = channelPlatform;
-      await expectLater(UxTracker.track('x'), completes);
-      expect(await UxTracker.isOptedOut(), isFalse);
+      CluphyPlatform.instance = channelPlatform;
+      await expectLater(Cluphy.track('x'), completes);
+      expect(await Cluphy.isOptedOut(), isFalse);
 
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channelPlatform.channel, null);
-      await expectLater(UxTracker.flush(), completes);
+      await expectLater(Cluphy.flush(), completes);
     });
   });
 }
