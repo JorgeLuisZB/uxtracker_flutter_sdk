@@ -1,15 +1,133 @@
-# uxtracker_flutter_sdk
+# cluphy_flutter_sdk
 
-A new Flutter project.
+Cluphy product analytics for Flutter. A thin wrapper over the native
+[Android](https://github.com/JorgeLuisZB/cluphy-android-sdk) and [iOS](https://github.com/JorgeLuisZB/cluphy-ios-sdk)
+SDKs: queueing, persistence, retries, sessions, identity and lifecycle events all run natively, so Flutter
+apps behave exactly like native ones.
 
-## Getting Started
+- **Android** 21+ · **iOS** 13+
 
-This project is a starting point for a Flutter
-[plug-in package](https://flutter.dev/to/develop-plugins),
-a specialized package that includes platform-specific implementation code for
-Android and/or iOS.
+## Install
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```yaml
+dependencies:
+  cluphy_flutter_sdk:
+    git:
+      url: https://github.com/JorgeLuisZB/cluphy_flutter_sdk.git
+      ref: 1.0.0-beta.3
+```
 
+The Android SDK comes from JitPack (the plugin adds the repository).
+
+On iOS, Flutter 3.44 and later add the native SDK with Swift Package Manager, and there is nothing else to do. If
+your `ios/Podfile` has a `pod 'CluphySDK'` line, remove it, or the app would include the SDK twice.
+
+Apps that still use CocoaPods for their plugins, because of an earlier Flutter or because they turned Swift Package
+Manager off, need this line in `ios/Podfile`, inside `target 'Runner'`:
+
+```ruby
+pod 'CluphySDK', :git => 'https://github.com/JorgeLuisZB/cluphy-ios-sdk.git', :tag => '1.0.0-beta.3'
+```
+
+## Use
+
+```dart
+import 'package:cluphy_flutter_sdk/cluphy_flutter_sdk.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Cluphy.initialize(const CluphyConfig(
+    writeKey: 'clu_pk_live_mx_…',                // project write key
+    serverUrl: 'https://cluphy.example.com/mx',  // your project's region
+  ));
+  runApp(const App());
+}
+
+Cluphy.track('Order completed', properties: {'order_number': 1234, 'total': 598.5});
+Cluphy.screen('Cart');
+
+Cluphy.identify('user_98231', traits: {'plan': 'premium'});   // on login; never an email or phone
+Cluphy.group('company', 'company_417', traits: {'name': 'Acme'});
+Cluphy.unsetGroup('company');
+Cluphy.register({'app_theme': 'dark'});                       // added to every later event
+Cluphy.unregister('app_theme');
+
+Cluphy.reset();                                               // on logout
+await Cluphy.flush();                                         // send now (normally automatic)
+await Cluphy.distinctId();                                    // user or anonymous id
+```
+
+Calls don't need to be awaited and never throw. `DateTime` values are sent as ISO 8601 UTC strings, `Uri` as
+strings and enums by name; other objects are dropped with a debug log. Names of events have up to 200 characters, and
+empty ones and those starting with `$` are ignored.
+
+`CluphyConfig` accepts the same options as the native SDKs: `flushIntervalSeconds`, `flushAt`,
+`maxQueueSize`, `sessionTimeoutSeconds`, `trackAppLifecycle`, `optOutByDefault` and `debug`.
+
+### Consent
+
+```dart
+Cluphy.optOut();             // stops recording and deletes what wasn't sent
+Cluphy.optIn();              // records again
+await Cluphy.isOptedOut();
+```
+
+Both are remembered. If your app has to ask first, turn on `optOutByDefault`: nothing is stored or sent until `optIn()`,
+and the installation counts from that moment. What was called before is lost, so call `identify`, `group` and `register`
+after it.
+
+### Automatic screens
+
+Add the observer to the app, and every screen is recorded as `Cluphy.screen` does, also when the person comes
+back to it. Remove your own `Cluphy.screen` calls for those screens, or they would count twice.
+
+```dart
+MaterialApp(navigatorObservers: [CluphyNavigatorObserver()], …)
+GoRouter(observers: [CluphyNavigatorObserver()], …)   // and in each ShellRoute or StatefulShellBranch
+```
+
+- **Names** come from each route: `MaterialPageRoute(settings: const RouteSettings(name: 'Order'), …)`, or `name` in
+  a `GoRoute`, which otherwise uses its path (`:id`). Screens without a name are not recorded, and the `home` of
+  `MaterialApp` is called `/`.
+- **Addresses** lose what follows `?` or `#`, because it often has personal data. An id in the path stays, and would
+  make a different screen of each order: change it with `screenName`, which can also return null to skip a screen.
+- **Not recorded:** dialogs, menus, bottom sheets, going back to a tab that was already open, and a screen that stays
+  open and only changes its content. Call `Cluphy.screen` for the ones that matter.
+
+```dart
+CluphyNavigatorObserver(
+  screenName: (route) {
+    final name = CluphyNavigatorObserver.routeName(route);
+    return name != null && name.startsWith('/orders/') ? 'Order' : name;
+  },
+)
+```
+
+## The forms of the stores
+
+What the SDK collects, and what to declare, is in the guides of the native SDKs: for
+[Google Play](https://github.com/JorgeLuisZB/cluphy-android-sdk#what-it-collects) and for the
+[App Store](https://github.com/JorgeLuisZB/cluphy-ios-sdk#what-it-collects).
+
+## Local development against unpublished native SDKs
+
+- **Android:** publish the native SDK to Maven local
+  (`./gradlew :cluphy:publishReleasePublicationToMavenLocal` in `cluphy-android-sdk`) and add
+  `cluphy.localSdk=true` to the app's `android/gradle.properties`.
+- **iOS:** open `ios/Runner.xcworkspace` in Xcode and add the `cluphy-ios-sdk` folder as a local package (File → Add
+  Package Dependencies → Add Local). Xcode uses it instead of the published version while the folder keeps that name.
+  With CocoaPods, use
+  `pod 'CluphySDK', :path => '/path/to/cluphy-ios-sdk'` in `ios/Podfile`.
+- **Plain `http://` backends** need `debug: true`, plus `android:usesCleartextTraffic="true"` in a debug
+  manifest and `NSAllowsLocalNetworking` in `Info.plist`. The example app has all three.
+
+## Tests
+
+```bash
+flutter test                                   # Dart API and channel tests
+
+cd example                                     # native SDKs end to end, against a running backend
+flutter test integration_test -d <device> \
+  --dart-define=CLUPHY_WRITE_KEY=clu_pk_test_mx_… \
+  --dart-define=CLUPHY_SERVER_URL=http://localhost:9001   # Android emulator: http://10.0.2.2:9001
+```

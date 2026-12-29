@@ -1,4 +1,4 @@
-package com.wzagroup.uxtrackersdkflutter.uxtracker_flutter_sdk_example
+package com.wzagroup.cluphysdkflutter.cluphy_flutter_sdk_example
 
 import io.flutter.embedding.android.FlutterActivity
 

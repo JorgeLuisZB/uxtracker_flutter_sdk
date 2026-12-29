@@ -1,16 +1,17 @@
-# uxtracker_flutter_sdk_example
+# Cluphy example
 
-Demonstrates how to use the uxtracker_flutter_sdk plugin.
+An app with one button for each thing the SDK does. The integration test uses it to send every kind of event.
 
-## Getting Started
+It needs a running Cluphy backend and the write key of a test project:
 
-This project is a starting point for a Flutter application.
+```bash
+flutter run \
+  --dart-define=CLUPHY_WRITE_KEY=clu_pk_test_mx_… \
+  --dart-define=CLUPHY_SERVER_URL=http://localhost:9001   # Android emulator: http://10.0.2.2:9001
 
-A few resources to get you started if this is your first Flutter project:
+flutter test integration_test -d <device> \
+  --dart-define=CLUPHY_WRITE_KEY=clu_pk_test_mx_… \
+  --dart-define=CLUPHY_SERVER_URL=http://localhost:9001
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+It uses the published native SDKs. To use local ones, see "Local development" in the guide of the plugin.
