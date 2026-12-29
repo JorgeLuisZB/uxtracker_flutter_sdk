@@ -2,10 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:uxtracker_flutter_sdk/src/platform_interface.dart';
-import 'package:uxtracker_flutter_sdk/uxtracker_flutter_sdk.dart';
+import 'package:cluphy_flutter_sdk/src/platform_interface.dart';
+import 'package:cluphy_flutter_sdk/cluphy_flutter_sdk.dart';
 
-class _RecordingPlatform extends UxTrackerPlatform with MockPlatformInterfaceMixin {
+class _RecordingPlatform extends CluphyPlatform with MockPlatformInterfaceMixin {
   final screens = <Object?>[];
 
   @override
@@ -20,15 +20,15 @@ void main() {
   final key = GlobalKey<NavigatorState>();
   NavigatorState navigator() => key.currentState!;
 
-  setUp(() => UxTrackerPlatform.instance = platform = _RecordingPlatform());
+  setUp(() => CluphyPlatform.instance = platform = _RecordingPlatform());
 
   Route<void> page(String? name) =>
       MaterialPageRoute(settings: RouteSettings(name: name), builder: (_) => Scaffold(body: Text('$name')));
 
-  Widget app({UxTrackerNavigatorObserver? observer, Color? color}) => MaterialApp(
+  Widget app({CluphyNavigatorObserver? observer, Color? color}) => MaterialApp(
         color: color,
         navigatorKey: key,
-        navigatorObservers: [observer ?? UxTrackerNavigatorObserver()],
+        navigatorObservers: [observer ?? CluphyNavigatorObserver()],
         onGenerateRoute: (settings) => page(settings.name == '/' ? 'Home' : settings.name),
       );
 
@@ -146,12 +146,12 @@ void main() {
   });
 
   testWidgets('the app can change or skip names', (tester) async {
-    String? name(Route<dynamic> route) => switch (UxTrackerNavigatorObserver.routeName(route)) {
+    String? name(Route<dynamic> route) => switch (CluphyNavigatorObserver.routeName(route)) {
           'Splash' => null,
           final name? when name.startsWith('/orders/') => 'Order',
           final name => name,
         };
-    await tester.pumpWidget(app(observer: UxTrackerNavigatorObserver(screenName: name)));
+    await tester.pumpWidget(app(observer: CluphyNavigatorObserver(screenName: name)));
     await seen(tester);
 
     expect(await seen(tester, () => navigator().pushNamed('/orders/8431?tab=notes')), ['Order']);
@@ -162,7 +162,7 @@ void main() {
     Widget pages(List<String> names) => MaterialApp(
           home: Navigator(
             key: key,
-            observers: [UxTrackerNavigatorObserver()],
+            observers: [CluphyNavigatorObserver()],
             onDidRemovePage: (_) {},
             pages: [for (final name in names) MaterialPage(key: ValueKey(name), name: name, child: Text(name))],
           ),
@@ -187,7 +187,7 @@ void main() {
       settings: const RouteSettings(name: 'Shell'),
       builder: (_) => Navigator(
         key: nested,
-        observers: [UxTrackerNavigatorObserver()],
+        observers: [CluphyNavigatorObserver()],
         onGenerateRoute: (_) => page('Tab'),
       ),
     );

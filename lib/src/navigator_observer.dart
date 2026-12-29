@@ -3,19 +3,19 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-import 'ux_tracker.dart';
+import 'cluphy.dart';
 
-/// Records every screen the person sees, as [UxTracker.screen] does:
+/// Records every screen the person sees, as [Cluphy.screen] does:
 ///
 /// ```dart
-/// MaterialApp(navigatorObservers: [UxTrackerNavigatorObserver()], …)
+/// MaterialApp(navigatorObservers: [CluphyNavigatorObserver()], …)
 /// ```
 ///
 /// Coming back to a screen counts too. Dialogs, menus and bottom sheets don't, and tabs never reach the navigator:
-/// call [UxTracker.screen] for the ones that matter. Each nested [Navigator] needs its own observer.
-class UxTrackerNavigatorObserver extends NavigatorObserver {
+/// call [Cluphy.screen] for the ones that matter. Each nested [Navigator] needs its own observer.
+class CluphyNavigatorObserver extends NavigatorObserver {
   /// [screenName] names each screen, and is [routeName] by default. Null or empty means not to record it.
-  UxTrackerNavigatorObserver({this.screenName = routeName});
+  CluphyNavigatorObserver({this.screenName = routeName});
 
   final String? Function(Route<dynamic> route) screenName;
 
@@ -66,9 +66,9 @@ class UxTrackerNavigatorObserver extends NavigatorObserver {
   void _record(Route<dynamic> route) {
     final name = screenName(route);
     if (name != null && name.isNotEmpty) {
-      UxTracker.screen(name);
+      Cluphy.screen(name);
     } else if (kDebugMode && route.settings.name == null) {
-      debugPrint('UxTracker: a screen without a name was not recorded; give its route RouteSettings(name: …)');
+      debugPrint('Cluphy: a screen without a name was not recorded; give its route RouteSettings(name: …)');
     }
   }
 }

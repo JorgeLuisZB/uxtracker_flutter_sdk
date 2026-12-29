@@ -1,5 +1,5 @@
-group = "com.wzagroup.uxtracker.flutter"
-version = "1.0.0-beta.2"
+group = "com.wzagroup.cluphy.flutter"
+version = "1.0.0-beta.3"
 
 buildscript {
     ext.kotlin_version = "2.1.0"
@@ -16,10 +16,10 @@ buildscript {
 // The native SDK is resolved by the host app, so its repositories are added to every project of the build.
 rootProject.allprojects {
     repositories {
-        // Local development against an unpublished native SDK: set uxtracker.localSdk=true in the app's
-        // android/gradle.properties and run `./gradlew :uxtracker:publishReleasePublicationToMavenLocal`
-        // in uxtracker-android-sdk.
-        if (rootProject.findProperty("uxtracker.localSdk") == "true") {
+        // Local development against an unpublished native SDK: set cluphy.localSdk=true in the app's
+        // android/gradle.properties and run `./gradlew :cluphy:publishReleasePublicationToMavenLocal`
+        // in cluphy-android-sdk.
+        if (rootProject.findProperty("cluphy.localSdk") == "true") {
             mavenLocal()
         }
         google()
@@ -32,7 +32,7 @@ apply plugin: "com.android.library"
 apply plugin: "kotlin-android"
 
 android {
-    namespace = "com.wzagroup.uxtracker.flutter"
+    namespace = "com.wzagroup.cluphy.flutter"
     compileSdk = 36
 
     compileOptions {
@@ -54,5 +54,5 @@ android {
 }
 
 dependencies {
-    implementation("com.github.JorgeLuisZB:uxtracker-android-sdk:1.0.0-beta.2")
+    implementation("com.github.JorgeLuisZB:cluphy-android-sdk:1.0.0-beta.3")
 }

@@ -2,27 +2,27 @@ import 'config.dart';
 import 'platform_interface.dart';
 import 'values.dart';
 
-/// UxTracker for Flutter. Initialize once, as early as possible:
+/// Cluphy for Flutter. Initialize once, as early as possible:
 ///
 /// ```dart
-/// await UxTracker.initialize(const UxTrackerConfig(writeKey: writeKey, serverUrl: serverUrl));
-/// UxTracker.track('Order completed', properties: {'total': 598.5});
+/// await Cluphy.initialize(const CluphyConfig(writeKey: writeKey, serverUrl: serverUrl));
+/// Cluphy.track('Order completed', properties: {'total': 598.5});
 /// ```
 ///
 /// Calls don't need to be awaited and never throw. Calls made before [initialize] are kept (up to 1,000)
 /// by the native SDK and applied once it runs.
-class UxTracker {
-  UxTracker._();
+class Cluphy {
+  Cluphy._();
 
   /// This plugin's version, reported as `context.library` with the native SDK as `library.core`.
-  static const String version = '1.0.0-beta.2';
+  static const String version = '1.0.0-beta.3';
 
-  static UxTrackerPlatform get _platform => UxTrackerPlatform.instance;
+  static CluphyPlatform get _platform => CluphyPlatform.instance;
 
   /// Starts the SDK. Only the first call counts, and a wrong [config] is logged as an error and starts nothing.
-  static Future<void> initialize(UxTrackerConfig config) => _platform.invoke<void>('initialize', {
+  static Future<void> initialize(CluphyConfig config) => _platform.invoke<void>('initialize', {
         ...config.toMap(),
-        'wrapperName': 'uxtracker-flutter',
+        'wrapperName': 'cluphy-flutter',
         'wrapperVersion': version,
       });
 
@@ -61,15 +61,15 @@ class UxTracker {
   /// Stops all tracking and deletes queued events. Remembered across launches.
   static Future<void> optOut() => _platform.invoke<void>('optOut');
 
-  /// Starts recording again, or for the first time with [UxTrackerConfig.optOutByDefault]. What was called while opted
+  /// Starts recording again, or for the first time with [CluphyConfig.optOutByDefault]. What was called while opted
   /// out is lost: call [identify], [group] and [register] again.
   static Future<void> optIn() => _platform.invoke<void>('optIn');
 
-  /// Whether nothing is being recorded because of [optOut] or [UxTrackerConfig.optOutByDefault]. False before
+  /// Whether nothing is being recorded because of [optOut] or [CluphyConfig.optOutByDefault]. False before
   /// [initialize].
   static Future<bool> isOptedOut() async => await _platform.invoke<bool>('isOptedOut') ?? false;
 
   /// The current distinct id: the user id after [identify], otherwise the anonymous id. Null before [initialize], and
-  /// until the person accepts with [UxTrackerConfig.optOutByDefault].
+  /// until the person accepts with [CluphyConfig.optOutByDefault].
   static Future<String?> distinctId() => _platform.invoke<String>('distinctId');
 }

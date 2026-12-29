@@ -3,9 +3,9 @@ import 'package:flutter/services.dart';
 
 import 'platform_interface.dart';
 
-class MethodChannelUxTracker extends UxTrackerPlatform {
+class MethodChannelCluphy extends CluphyPlatform {
   @visibleForTesting
-  final MethodChannel channel = const MethodChannel('com.wzagroup.uxtracker/flutter');
+  final MethodChannel channel = const MethodChannel('com.wzagroup.cluphy/flutter');
 
   /// Analytics must never break the app: platform errors are logged in debug builds and swallowed.
   @override
@@ -13,9 +13,9 @@ class MethodChannelUxTracker extends UxTrackerPlatform {
     try {
       return await channel.invokeMethod<T>(method, arguments);
     } on PlatformException catch (e) {
-      debugPrint('UxTracker: $method failed: ${e.code} ${e.message}');
+      debugPrint('Cluphy: $method failed: ${e.code} ${e.message}');
     } on MissingPluginException {
-      debugPrint('UxTracker: native plugin not available ($method ignored)');
+      debugPrint('Cluphy: native plugin not available ($method ignored)');
     }
     return null;
   }

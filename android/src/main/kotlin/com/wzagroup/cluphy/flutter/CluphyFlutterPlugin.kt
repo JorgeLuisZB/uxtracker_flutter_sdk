@@ -1,10 +1,10 @@
-package com.wzagroup.uxtracker.flutter
+package com.wzagroup.cluphy.flutter
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import com.wzagroup.uxtracker.UxTracker
-import com.wzagroup.uxtracker.UxTrackerConfig
+import com.wzagroup.cluphy.Cluphy
+import com.wzagroup.cluphy.CluphyConfig
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
@@ -12,10 +12,10 @@ import io.flutter.plugin.common.MethodChannel.MethodCallHandler
 import io.flutter.plugin.common.MethodChannel.Result
 
 /**
- * Bridges Dart calls to the native UxTracker Android SDK. It keeps no queue or state of its own, and
+ * Bridges Dart calls to the native Cluphy Android SDK. It keeps no queue or state of its own, and
  * every call replies exactly once, including on error.
  */
-class UxTrackerFlutterPlugin : FlutterPlugin, MethodCallHandler {
+class CluphyFlutterPlugin : FlutterPlugin, MethodCallHandler {
 
     private lateinit var channel: MethodChannel
     private lateinit var context: Context
@@ -23,7 +23,7 @@ class UxTrackerFlutterPlugin : FlutterPlugin, MethodCallHandler {
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
-        channel = MethodChannel(binding.binaryMessenger, "com.wzagroup.uxtracker/flutter")
+        channel = MethodChannel(binding.binaryMessenger, "com.wzagroup.cluphy/flutter")
         channel.setMethodCallHandler(this)
     }
 
@@ -35,8 +35,8 @@ class UxTrackerFlutterPlugin : FlutterPlugin, MethodCallHandler {
         try {
             when (call.method) {
                 "initialize" -> {
-                    UxTracker.setWrapper(call.string("wrapperName"), call.string("wrapperVersion"))
-                    val config = UxTrackerConfig.Builder(call.string("writeKey"), call.string("serverUrl"))
+                    Cluphy.setWrapper(call.string("wrapperName"), call.string("wrapperVersion"))
+                    val config = CluphyConfig.Builder(call.string("writeKey"), call.string("serverUrl"))
                         .flushIntervalSeconds(call.int("flushIntervalSeconds").toLong())
                         .flushAt(call.int("flushAt"))
                         .maxQueueSize(call.int("maxQueueSize"))
@@ -45,27 +45,27 @@ class UxTrackerFlutterPlugin : FlutterPlugin, MethodCallHandler {
                         .optOutByDefault(call.argument<Boolean>("optOutByDefault") ?: false)
                         .debug(call.argument<Boolean>("debug") ?: false)
                         .build()
-                    UxTracker.initialize(context, config)
+                    Cluphy.initialize(context, config)
                     result.success(null)
                 }
-                "track" -> reply(result) { UxTracker.track(call.string("name"), call.map("properties")) }
-                "screen" -> reply(result) { UxTracker.screen(call.string("name"), call.map("properties")) }
-                "identify" -> reply(result) { UxTracker.identify(call.string("userId"), call.map("traits")) }
-                "group" -> reply(result) { UxTracker.group(call.string("groupType"), call.string("groupKey"), call.map("traits")) }
-                "unsetGroup" -> reply(result) { UxTracker.unsetGroup(call.string("groupType")) }
-                "register" -> reply(result) { UxTracker.register(call.map("properties") ?: emptyMap()) }
-                "unregister" -> reply(result) { UxTracker.unregister(call.string("key")) }
-                "reset" -> reply(result) { UxTracker.reset() }
-                "optOut" -> reply(result) { UxTracker.optOut() }
-                "optIn" -> reply(result) { UxTracker.optIn() }
-                "isOptedOut" -> result.success(UxTracker.isOptedOut())
-                "distinctId" -> result.success(UxTracker.distinctId())
+                "track" -> reply(result) { Cluphy.track(call.string("name"), call.map("properties")) }
+                "screen" -> reply(result) { Cluphy.screen(call.string("name"), call.map("properties")) }
+                "identify" -> reply(result) { Cluphy.identify(call.string("userId"), call.map("traits")) }
+                "group" -> reply(result) { Cluphy.group(call.string("groupType"), call.string("groupKey"), call.map("traits")) }
+                "unsetGroup" -> reply(result) { Cluphy.unsetGroup(call.string("groupType")) }
+                "register" -> reply(result) { Cluphy.register(call.map("properties") ?: emptyMap()) }
+                "unregister" -> reply(result) { Cluphy.unregister(call.string("key")) }
+                "reset" -> reply(result) { Cluphy.reset() }
+                "optOut" -> reply(result) { Cluphy.optOut() }
+                "optIn" -> reply(result) { Cluphy.optIn() }
+                "isOptedOut" -> result.success(Cluphy.isOptedOut())
+                "distinctId" -> result.success(Cluphy.distinctId())
                 // The native callback runs on a background thread; Flutter replies must be sent on the main thread.
-                "flush" -> UxTracker.flush { mainHandler.post { result.success(null) } }
+                "flush" -> Cluphy.flush { mainHandler.post { result.success(null) } }
                 else -> result.notImplemented()
             }
         } catch (e: Exception) {
-            result.error("uxtracker_error", e.message, null)
+            result.error("cluphy_error", e.message, null)
         }
     }
 

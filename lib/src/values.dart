@@ -19,7 +19,7 @@ Object? _encode(Object? value, String path) {
   if (value == null || value is String || value is bool || value is int) return value;
   if (value is double) {
     if (value.isFinite) return value;
-    debugPrint('UxTracker: $path dropped: NaN and infinity can\'t be sent');
+    debugPrint('Cluphy: $path dropped: NaN and infinity can\'t be sent');
     return _drop;
   }
   if (value is DateTime) return value.toUtc().toIso8601String();
@@ -29,7 +29,7 @@ Object? _encode(Object? value, String path) {
     final map = <String, Object?>{};
     value.forEach((key, child) {
       if (key is! String) {
-        debugPrint('UxTracker: a non-string key in $path was dropped');
+        debugPrint('Cluphy: a non-string key in $path was dropped');
         return;
       }
       final encoded = _encode(child, '$path.$key');
@@ -44,6 +44,6 @@ Object? _encode(Object? value, String path) {
         if (_encode(child, '$path[${index++}]') case final encoded when !identical(encoded, _drop)) encoded,
     ];
   }
-  debugPrint('UxTracker: $path dropped: ${value.runtimeType} can\'t be sent; use strings, numbers, booleans, maps or lists');
+  debugPrint('Cluphy: $path dropped: ${value.runtimeType} can\'t be sent; use strings, numbers, booleans, maps or lists');
   return _drop;
 }

@@ -35,7 +35,7 @@ target 'Runner' do
   # Only with CocoaPods: Swift Package Manager already brings it, and the app would include the SDK twice.
   plugins = flutter_parse_plugins_file(File.join(__dir__, '..', '.flutter-plugins-dependencies'))
   unless flutter_get_swift_package_manager_enabled(plugins, 'ios')
-    pod 'UxTrackerSDK', :git => 'https://github.com/JorgeLuisZB/uxtracker-ios-sdk.git', :tag => '1.0.0-beta.2'
+    pod 'CluphySDK', :git => 'https://github.com/JorgeLuisZB/cluphy-ios-sdk.git', :tag => '1.0.0-beta.3'
   end
 
   target 'RunnerTests' do
